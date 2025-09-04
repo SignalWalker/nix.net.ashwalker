@@ -9,7 +9,7 @@ with builtins; let
 in {
   options = with lib; {};
   disabledModules = [];
-  imports = lib.signal.fs.path.listFilePaths ./system;
+  imports = lib.listFilePaths ./system;
   config = {
   };
   meta = {};

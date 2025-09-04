@@ -4,15 +4,17 @@
   lib,
   ...
 }:
-with builtins; let
+with builtins;
+let
   std = pkgs.lib;
   pg = config.services.postgresql;
   pgbck = config.services.postgresqlBackup;
   shouldUpgrade = pg.package.psqlSchema != pkgs.postgresql.psqlSchema;
-in {
-  options = with lib; {};
-  disabledModules = [];
-  imports = [];
+in
+{
+  options = with lib; { };
+  disabledModules = [ ];
+  imports = [ ];
   config = {
     warnings = lib.mkIf shouldUpgrade [
       "postgresql upgrade available (${pg.package.psqlSchema} -> ${pkgs.postgresql.psqlSchema}); use `sudo upgrade-pg-cluster` to upgrade"
@@ -21,7 +23,7 @@ in {
       enable = true;
       package = pkgs.postgresql_16;
       enableJIT = true;
-      extraPlugins = ps: with ps; [];
+      extensions = ps: with ps; [ ];
       settings = {
         # from https://pgtune.leopard.in.ua/
         max_connections = 20;
@@ -45,7 +47,7 @@ in {
         # MemoryAccounting = true;
         # MemoryHigh = "2560M";
         # MemorySwapMax = "0";
-        Restart = "on-failure";
+        Restart = lib.mkDefault "on-failure";
         RestartSec = "5min";
       };
     };
@@ -54,15 +56,13 @@ in {
       enable = pg.enable;
       location = "/var/backup/postgres";
       compression = "zstd";
-      compressionLevel =
-        if pgbck.compression == "zstd"
-        then 19
-        else 9;
+      compressionLevel = if pgbck.compression == "zstd" then 19 else 9;
     };
     environment.systemPackages = lib.mkIf shouldUpgrade [
-      (let
-        newPg = pkgs.postgresql.withPackages pg.extraPlugins;
-      in
+      (
+        let
+          newPg = pkgs.postgresql.withPackages pg.extraPlugins;
+        in
         pkgs.writeScriptBin "upgrade-pg-cluster" ''
           set -eux
           # XXX it's perhaps advisable to stop all services that depend on postgresql
@@ -85,8 +85,9 @@ in {
             --jobs $(nproc) \
             --link \
             "$@"
-        '')
+        ''
+      )
     ];
   };
-  meta = {};
+  meta = { };
 }

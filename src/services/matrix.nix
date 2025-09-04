@@ -46,7 +46,7 @@ in {
     };
   };
   disabledModules = [];
-  imports = lib.signal.fs.path.listFilePaths ./matrix;
+  imports = lib.listFilePaths ./matrix;
   config = lib.mkIf matrix.enable {
     services.matrix-conduit = {
       enable = true;

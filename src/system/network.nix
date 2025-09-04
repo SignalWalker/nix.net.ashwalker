@@ -17,7 +17,7 @@ in
     };
   };
   disabledModules = [ ];
-  imports = lib.signal.fs.path.listFilePaths ./network;
+  imports = lib.listFilePaths ./network;
   config = {
     networking.wireless.iwd.enable = false;
     systemd.network.networks = {

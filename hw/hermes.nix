@@ -11,7 +11,7 @@ in {
   options = with lib; {};
   disabledModules = [];
   imports =
-    (lib.signal.fs.path.listFilePaths ./hermes)
+    (lib.listFilePaths ./hermes)
     ++ [
       (modulesPath + "/profiles/qemu-guest.nix")
     ];

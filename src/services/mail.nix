@@ -25,6 +25,8 @@ in
     mailserver = {
       enable = true;
 
+      stateVersion = 3;
+
       inherit fqdn;
       sendingFqdn = config.networking.fqdn;
 
