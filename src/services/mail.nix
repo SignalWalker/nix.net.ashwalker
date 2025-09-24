@@ -1,19 +1,17 @@
 {
   config,
-  pkgs,
+  inputs,
   lib,
   ...
 }:
-with builtins;
 let
-  std = pkgs.lib;
   fqdn = "mail.${config.networking.fqdn}";
 in
 {
-  options = with lib; { };
-  disabledModules = [ ];
-  imports = [ ];
-  config = {
+  imports = [
+    inputs.simple-nixos-mailserver.nixosModules.mailserver
+  ];
+  config = lib.mkIf false {
     age.secrets.mailPasswordAsh = {
       file = ./mail/mailPasswordAsh.age;
     };
@@ -25,7 +23,7 @@ in
     mailserver = {
       enable = true;
 
-      stateVersion = 3;
+      # stateVersion = 3;
 
       inherit fqdn;
       sendingFqdn = config.networking.fqdn;

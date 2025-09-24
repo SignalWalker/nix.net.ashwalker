@@ -1,27 +1,40 @@
 {
+  inputs,
   config,
   pkgs,
   lib,
   ...
 }:
-with builtins; let
-  std = pkgs.lib;
-in {
-  options = with lib; {};
-  disabledModules = [];
-  imports = [];
+{
+  options = { };
+  disabledModules = [ ];
+  imports = [
+    inputs.sysbase.nixosModules.zfsRoot
+  ];
   config = {
-    boot.supportedFilesystems = ["zfs"];
-    networking.hostId = "fb3ab582";
-    boot.kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackages;
-    # boot.loader.efi.efiSysMountPoint = "/boot/efi";
-    boot.loader.efi.canTouchEfiVariables = false;
-    # boot.loader.generationsDir.copyKernels = true;
-    boot.loader.grub.efiInstallAsRemovable = true;
-    boot.loader.grub.enable = true;
-    boot.loader.grub.copyKernels = true;
-    boot.loader.grub.efiSupport = true;
-    boot.loader.grub.zfsSupport = true;
+    # zfs-root.boot = {
+    #   enable = true;
+    #   standardDataSets = false;
+    #   immutable = false;
+    #   bootDevices = [
+    #     "scsi-0QEMU_QEMU_HARDDISK_24508713"
+    #   ];
+    #   partitionScheme = {
+    #     biosBoot = "-part1";
+    #     efiBoot = "-part2";
+    #     swap = "-part3";
+    #     rootPool = "-part4";
+    #   };
+    # };
+    # zfs-root.fileSystems.datasets = {
+    #   "rpool" = "/";
+    #   "rpool/home" = "/home";
+    #   "rpool/nix" = "/nix";
+    #   "rpool/var" = "/var";
+    #   "rpool/seedbox" = "/var/lib/deluge/downloads";
+    # };
+    # boot.supportedFilesystems = [ "zfs" ];
+    # networking.hostId = "fb3ab582";
     # boot.loader.grub.extraPrepareConfig = ''
     #   mkdir -p /boot/efis
     #   for i in  /boot/efis/*; do mount $i ; done
@@ -41,9 +54,9 @@ in {
     #   done
     #   ${rm} -rf $ESP_MIRROR
     # '';
-    boot.loader.grub.devices = [
-      "/dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_24508713"
-    ];
+    # boot.loader.grub.devices = [
+    #   "/dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_24508713"
+    # ];
   };
-  meta = {};
+  meta = { };
 }

@@ -2,15 +2,15 @@
   config,
   pkgs,
   lib,
+  inputs,
   ...
 }:
-with builtins; let
-  std = pkgs.lib;
+let
   net = config.services."ashwalker-net";
-in {
-  options = with lib; {};
-  disabledModules = [];
-  imports = [];
+in
+{
+  disabledModules = [ ];
+  imports = [ inputs.ashwalker-net.nixosModules.default ];
   config = {
     services."ashwalker-net" = {
       enable = true;
@@ -22,5 +22,5 @@ in {
       default = true;
     };
   };
-  meta = {};
+  meta = { };
 }

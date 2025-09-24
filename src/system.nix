@@ -2,15 +2,15 @@
   config,
   pkgs,
   lib,
+  inputs,
   ...
 }:
-with builtins; let
-  std = pkgs.lib;
-in {
-  options = with lib; {};
-  disabledModules = [];
-  imports = lib.listFilePaths ./system;
+
+{
+  disabledModules = [ ];
+  imports = [ inputs.sysbase.nixosModules.default ] ++ (lib.listFilePaths ./system);
   config = {
+
   };
-  meta = {};
+  meta = { };
 }

@@ -5,48 +5,52 @@
   lib,
   ...
 }:
-with builtins; let
-  std = pkgs.lib;
+let
   matrix = config.signal.services.matrix;
   conduit = config.services.matrix-conduit;
-in {
-  options = with lib; {
-    signal.services.matrix = {
-      enable = (mkEnableOption "matrix") // {default = false;};
-      serverName = mkOption {
-        type = types.str;
-        readOnly = true;
-        default = config.networking.fqdn;
-      };
-      hostName = mkOption {
-        type = types.str;
-        readOnly = true;
-        default = "matrix.${matrix.serverName}";
-      };
-      wellKnownServer = mkOption {
-        type = types.package;
-        readOnly = true;
-        default = pkgs.writeText "well-known-matrix-server" ''
-          {
-            "m.server": "${matrix.hostName}"
-          }
-        '';
-      };
-      wellKnownClient = mkOption {
-        type = types.package;
-        readOnly = true;
-        default = pkgs.writeText "well-known-matrix-client" ''
-          {
-            "m.homeserver": {
-              "base_url": "https://${matrix.hostName}"
+in
+{
+  options =
+    let
+      inherit (lib) mkEnableOption mkOption types;
+    in
+    {
+      signal.services.matrix = {
+        enable = (mkEnableOption "matrix") // {
+          default = false;
+        };
+        serverName = mkOption {
+          type = types.str;
+          readOnly = true;
+          default = config.networking.fqdn;
+        };
+        hostName = mkOption {
+          type = types.str;
+          readOnly = true;
+          default = "matrix.${matrix.serverName}";
+        };
+        wellKnownServer = mkOption {
+          type = types.package;
+          readOnly = true;
+          default = pkgs.writeText "well-known-matrix-server" ''
+            {
+              "m.server": "${matrix.hostName}"
             }
-          }
-        '';
+          '';
+        };
+        wellKnownClient = mkOption {
+          type = types.package;
+          readOnly = true;
+          default = pkgs.writeText "well-known-matrix-client" ''
+            {
+              "m.homeserver": {
+                "base_url": "https://${matrix.hostName}"
+              }
+            }
+          '';
+        };
       };
     };
-  };
-  disabledModules = [];
-  imports = lib.listFilePaths ./matrix;
   config = lib.mkIf matrix.enable {
     services.matrix-conduit = {
       enable = true;
@@ -59,8 +63,16 @@ in {
         # admin_email = "admin@matrix.${config.networking.fqdn}";
       };
     };
-    networking.firewall.allowedTCPPorts = [80 443 8448];
-    networking.firewall.allowedUDPPorts = [80 443 8448];
+    networking.firewall.allowedTCPPorts = [
+      80
+      443
+      8448
+    ];
+    networking.firewall.allowedUDPPorts = [
+      80
+      443
+      8448
+    ];
     services.nginx = {
       virtualHosts."${matrix.hostName}" = {
         forceSSL = true;
@@ -124,7 +136,7 @@ in {
       };
       upstreams."backend_conduit" = {
         servers = {
-          "localhost:${toString conduit.settings.global.port}" = {};
+          "localhost:${toString conduit.settings.global.port}" = { };
         };
       };
     };
@@ -141,5 +153,5 @@ in {
       };
     };
   };
-  meta = {};
+  meta = { };
 }

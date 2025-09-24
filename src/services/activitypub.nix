@@ -1,48 +1,51 @@
 {
-  inputs,
   config,
   pkgs,
   lib,
   ...
 }:
-with builtins; let
-  std = pkgs.lib;
+let
   vhost = "social.${config.networking.fqdn}";
   akkoma = config.services.akkoma;
   port = 40503;
   secrets = config.age.secrets;
   psql = config.services.postgresql;
   mainVhost = config.services.nginx.virtualHosts."${vhost}";
-in {
-  options = with lib; {
-    signal.services.activitypub = {
-      enable = (mkEnableOption "activitypub") // {default = true;};
-    };
-    services.akkoma = {
-      favicon = {
-        ico = mkOption {
-          type = types.path;
-          default = config.data.web.icons.ico;
-        };
-        png = mkOption {
-          type = types.path;
-          default = config.data.web.icons.x64lb;
-        };
-        svg = mkOption {
-          type = types.path;
-          default = config.data.web.icons.svg;
+in
+{
+  options =
+    let
+      inherit (lib) mkEnableOption mkOption types;
+    in
+    {
+      signal.services.activitypub = {
+        enable = (mkEnableOption "activitypub") // {
+          default = false;
         };
       };
-      logo = mkOption {
-        type = types.path;
-        default = config.data.web.icons.x128lb;
+      services.akkoma = {
+        favicon = {
+          ico = mkOption {
+            type = types.path;
+            default = config.data.web.icons.ico;
+          };
+          png = mkOption {
+            type = types.path;
+            default = config.data.web.icons.x64lb;
+          };
+          svg = mkOption {
+            type = types.path;
+            default = config.data.web.icons.svg;
+          };
+        };
+        logo = mkOption {
+          type = types.path;
+          default = config.data.web.icons.x128lb;
+        };
       };
     };
-  };
-  disabledModules = [];
-  imports = [];
   config = lib.mkIf config.signal.services.activitypub.enable {
-    environment.systemPackages = with pkgs; [exiftool];
+    environment.systemPackages = [ pkgs.exiftool ];
     age.secrets.activitypubDbPassword = {
       file = ./activitypub/secrets/activitypubDbPassword.age;
       owner = akkoma.user;
@@ -80,7 +83,7 @@ in {
       owner = akkoma.user;
     };
     services.postgresql = {
-      ensureDatabases = ["akkoma"];
+      ensureDatabases = [ "akkoma" ];
       ensureUsers = [
         {
           name = akkoma.user;
@@ -90,7 +93,7 @@ in {
     };
     services.akkoma = {
       enable = true;
-      package = pkgs.akkoma.overrideAttrs (final: prev: {src = inputs.akkoma;}); # option defined in flake.nix
+      # package = pkgs.akkoma.overrideAttrs (final: prev: {src = inputs.akkoma;}); # option defined in flake.nix
       initDb = {
         enable = false;
       };
@@ -176,7 +179,9 @@ in {
           };
           "Pleroma.Search.Meilisearch" = {
             url = "http://terra.ashwalker.net:46782/";
-            private_key = {_secret = secrets.meilisearchMasterKey.path;};
+            private_key = {
+              _secret = secrets.meilisearchMasterKey.path;
+            };
             initial_indexing_chunk_size = 100000;
           };
           ":markup" = {
@@ -184,9 +189,15 @@ in {
             allow_tables = true;
           };
           "Pleroma.Web.Endpoint" = {
-            secret_key_base = {_secret = secrets.akkomaEndpointKey.path;};
-            signing_salt = {_secret = secrets.akkomaEndpointSalt.path;};
-            live_view.signing_salt = {_secret = secrets.akkomaLiveViewSalt.path;};
+            secret_key_base = {
+              _secret = secrets.akkomaEndpointKey.path;
+            };
+            signing_salt = {
+              _secret = secrets.akkomaEndpointSalt.path;
+            };
+            live_view.signing_salt = {
+              _secret = secrets.akkomaLiveViewSalt.path;
+            };
             url = {
               host = vhost;
               scheme = "https";
@@ -235,28 +246,37 @@ in {
         };
         ":web_push_encryption" = {
           ":vapid_details" = {
-            private_key = {_secret = secrets.akkomaPushPrivateKey.path;};
-            public_key = {_secret = secrets.akkomaPushPublicKey.path;};
+            private_key = {
+              _secret = secrets.akkomaPushPrivateKey.path;
+            };
+            public_key = {
+              _secret = secrets.akkomaPushPublicKey.path;
+            };
           };
         };
         ":joken" = {
-          ":default_signer" = {_secret = secrets.akkomaJokenKey.path;};
+          ":default_signer" = {
+            _secret = secrets.akkomaJokenKey.path;
+          };
         };
       };
-      extraStatic = let
-        mkFile = src: name:
-          pkgs.stdenvNoCC.mkDerivation {
-            inherit name src;
-            dontUnpack = true;
-            installPhase = ''
-              cp $src $out
-            '';
-          };
-      in {
-        "favicon.ico" = mkFile akkoma.favicon.ico "favicon.ico";
-        "favicon.png" = mkFile akkoma.favicon.png "favicon.png";
-        "favicon.svg" = mkFile akkoma.favicon.svg "favicon.svg";
-      };
+      extraStatic =
+        let
+          mkFile =
+            src: name:
+            pkgs.stdenvNoCC.mkDerivation {
+              inherit name src;
+              dontUnpack = true;
+              installPhase = ''
+                cp $src $out
+              '';
+            };
+        in
+        {
+          "favicon.ico" = mkFile akkoma.favicon.ico "favicon.ico";
+          "favicon.png" = mkFile akkoma.favicon.png "favicon.png";
+          "favicon.svg" = mkFile akkoma.favicon.svg "favicon.svg";
+        };
       nginx = null; # doing this manually
     };
 
@@ -327,24 +347,32 @@ in {
         };
       };
       virtualHosts."media.${vhost}" = {
-        inherit (mainVhost) http2 enableACME forceSSL extraConfig;
+        inherit (mainVhost)
+          http2
+          enableACME
+          forceSSL
+          extraConfig
+          ;
         locations."/media" = {
           inherit (mainVhost.locations."/") recommendedProxySettings extraConfig proxyPass;
         };
       };
       virtualHosts."cache.${vhost}" = {
-        inherit (mainVhost) http2 enableACME forceSSL extraConfig;
+        inherit (mainVhost)
+          http2
+          enableACME
+          forceSSL
+          extraConfig
+          ;
         locations."/proxy" = {
           inherit (mainVhost.locations."/") recommendedProxySettings proxyPass;
-          extraConfig =
-            mainVhost.locations."/".extraConfig
-            + ''
-              proxy_cache akkoma_media_cache;
-              proxy_cache_lock on;
-            '';
+          extraConfig = mainVhost.locations."/".extraConfig + ''
+            proxy_cache akkoma_media_cache;
+            proxy_cache_lock on;
+          '';
         };
       };
     };
   };
-  meta = {};
+  meta = { };
 }

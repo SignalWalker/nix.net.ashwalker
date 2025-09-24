@@ -4,17 +4,22 @@
   lib,
   ...
 }:
-with builtins;
+
 let
-  std = pkgs.lib;
   nginx = config.services.nginx;
 in
 {
-  options = with lib; {
-  };
-  disabledModules = [ ];
-  imports = [ ];
   config = {
+    environment.persistence.${config.system.persist.defaultMount} = {
+      directories = [
+        {
+          directory = "/var/lib/nginx";
+          inherit (nginx) user group;
+          mode = "u=rwx,g=rx,o=";
+        }
+      ];
+    };
+
     services.nginx = {
       enable = true;
 
@@ -48,7 +53,7 @@ in
             "upstream_addr"
             "upstream_connect_time"
           ];
-          logFormatStr = std.concatStringsSep ",'\n" (
+          logFormatStr = lib.concatStringsSep ",'\n" (
             map (field: "'\"${field}\":\"\$${field}\"") logFormatFields
           );
         in

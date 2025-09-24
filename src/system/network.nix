@@ -4,15 +4,14 @@
   lib,
   ...
 }:
-with builtins;
 let
   std = pkgs.lib;
   wg = config.networking.wireguard;
 in
 {
-  options = with lib; {
-    networking.wireguard.tunneledUsers = mkOption {
-      type = types.listOf types.str;
+  options = {
+    networking.wireguard.tunneledUsers = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
       default = [ ];
     };
   };
@@ -20,6 +19,41 @@ in
   imports = lib.listFilePaths ./network;
   config = {
     networking.wireless.iwd.enable = false;
+
+    networking.wireguard.networks."wg-signal" = {
+      privateKeyFile = "/var/lib/wireguard/wg-signal.sign";
+    };
+
+    signal.machine.signalName = "hermes";
+
+    systemd.tmpfiles.settings = {
+      "10-wg-signal" = {
+        ${wg.networks."wg-signal".privateKeyFile} = {
+          "z" = {
+            mode = "0400";
+            user = "systemd-network";
+            group = "systemd-network";
+          };
+        };
+      };
+      "10-wg-torrent" = {
+        ${wg.tunnels."wg-torrent".privateKeyFile} = {
+          "z" = {
+            mode = "0400";
+            user = "systemd-network";
+            group = "systemd-network";
+          };
+        };
+        ${wg.tunnels."wg-torrent".peer.presharedKeyFile} = {
+          "z" = {
+            mode = "0400";
+            user = "systemd-network";
+            group = "systemd-network";
+          };
+        };
+      };
+    };
+
     systemd.network.networks = {
       "wlan".enable = false;
       "eth" = {
@@ -81,7 +115,7 @@ in
           ];
         };
         activationPolicy = "up";
-        routingPolicyRules = foldl' (
+        routingPolicyRules = lib.foldl' (
           acc: user:
           acc
           ++ [
@@ -118,10 +152,6 @@ in
         ) [ ] (config.networking.wireguard.tunneledUsers);
       };
 
-    systemd.tmpfiles.rules = [
-      "z ${wg.tunnels."wg-torrent".privateKeyFile} 0400 systemd-network systemd-network"
-      "z ${wg.tunnels."wg-torrent".peer.presharedKeyFile} 0400 systemd-network systemd-network"
-    ];
   };
   meta = { };
 }
