@@ -23,11 +23,11 @@
     "ai-robots-txt": {
       "flake": false,
       "locked": {
-        "lastModified": 1796620897,
-        "narHash": "sha256-pUu8kkh6rZeN9HKCjSm9iYjXSW5DAQ47nrXT/nxlQe0=",
+        "lastModified": 1796930257,
+        "narHash": "sha256-R6AkR8/uwvjkDf5VUTbcZHGAdWQUDN56QSlK6sW6Qpw=",
         "owner": "ai-robots-txt",
         "repo": "ai.robots.txt",
-        "rev": "4e3d7fe6fe16d17911467881244250f34585732a",
+        "rev": "fc9556847f224a2063a008f66fbe357977db9fbf",
         "type": "github"
       },
       "original": {
@@ -450,11 +450,11 @@
         "tokyonight": "tokyonight"
       },
       "locked": {
-        "lastModified": 1796837556,
-        "narHash": "sha256-h3jQ3FDXCr+iOxOcNYoYfpZTAN7WQ87TV7AXHNtR8cg=",
+        "lastModified": 1797216037,
+        "narHash": "sha256-9j9cgGv6ACqwh2+hkJbCY6Mz2tj9csZIGOCBJuUjhFQ=",
         "owner": "signalwalker",
         "repo": "nix.home.base",
-        "rev": "5d23fefe7bf0614d7d7c28cbeb9cf8f9f1ef5627",
+        "rev": "a9ff8f10d7febda7edbeabcb27442aa543ce1a07",
         "type": "github"
       },
       "original": {
@@ -485,11 +485,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1797181580,
-        "narHash": "sha256-wjpP2wiZsLRmh/a+4gzDAnvea2ZSQMk0hlIAyNvpNFA=",
-        "rev": "3631220a587c9e825dc0a19688a303ee2cf84c01",
+        "lastModified": 1797210208,
+        "narHash": "sha256-sDq1U+2MX1C/R8vUq04pEljFapW0jbGXmlrnCxLod5k=",
+        "rev": "4a6c31b0bb90f10a042c53903c8c3a0cc0e7b401",
         "type": "tarball",
-        "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/3631220a587c9e825dc0a19688a303ee2cf84c01.tar.gz?rev=3631220a587c9e825dc0a19688a303ee2cf84c01"
+        "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/4a6c31b0bb90f10a042c53903c8c3a0cc0e7b401.tar.gz?rev=4a6c31b0bb90f10a042c53903c8c3a0cc0e7b401"
       },
       "original": {
         "type": "tarball",
@@ -524,11 +524,11 @@
         "ai-robots-txt": "ai-robots-txt"
       },
       "locked": {
-        "lastModified": 1796837600,
-        "narHash": "sha256-yPD7MDTr7p0/ELH4eNbnLiDpYLllmI0/SwnlOygIK8E=",
+        "lastModified": 1797216053,
+        "narHash": "sha256-s+XYPtR5rZM/9L3WdkDJOlv+tf9Y3f+O0n1Pc9Fcgws=",
         "owner": "SignalWalker",
         "repo": "nix.nginx.vhost-defaults",
-        "rev": "f6ce951e752950862ce744b4ac8ad733b7815fab",
+        "rev": "2f8b96fc0975e93c965126e3156b19efcbb738a7",
         "type": "github"
       },
       "original": {
@@ -674,11 +674,11 @@
         "wireguard-networks": "wireguard-networks"
       },
       "locked": {
-        "lastModified": 1796837639,
-        "narHash": "sha256-7PVKmh+GhRB8psEOdJmW4M/RYc6NQ2QDd7QBJB1NUGo=",
+        "lastModified": 1797216057,
+        "narHash": "sha256-nrnLajfco3YnwIKNScTLo3M98eMmejFrrBYjRtVqGbI=",
         "owner": "signalwalker",
         "repo": "nix.sys.base",
-        "rev": "03714c462990f1ca8e2a59c025bb7ac28c6c40ca",
+        "rev": "96a0d662318550dfbd489df38dc56b7ad54bf41b",
         "type": "github"
       },
       "original": {
@@ -720,11 +720,11 @@
     "tokyonight": {
       "flake": false,
       "locked": {
-        "lastModified": 1795958234,
-        "narHash": "sha256-St4visVKXjDxXBapCa8c+TomBbQps4EtkO3mDTyBUK0=",
+        "lastModified": 1797148826,
+        "narHash": "sha256-j8z5XEsnK8sGxwcMylE2VTs1dsX2N6BsI3z9Xsr1Z5w=",
         "owner": "folke",
         "repo": "tokyonight.nvim",
-        "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+        "rev": "d22bc9dfa46761758f9e6a92cec6b490a78f49f8",
         "type": "github"
       },
       "original": {
