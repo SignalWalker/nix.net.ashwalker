@@ -9,7 +9,6 @@
   options = { };
   disabledModules = [ ];
   imports = [
-    # inputs.lix-module.nixosModules.default
     inputs.agenix.nixosModules.age
   ];
   config = {
