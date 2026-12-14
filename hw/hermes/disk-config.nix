@@ -24,6 +24,10 @@ in
       luksDeviceShell = "\"${luksDevice}\"";
     in
     {
+      environment = {
+        btrfs.rootSupport = true;
+        defaultPersistMountpoint = subvols."/persist".mountpoint;
+      };
       fileSystems = {
         ${subvols."/persist".mountpoint}.neededForBoot = true;
         ${subvols."/var/log".mountpoint}.neededForBoot = true;
