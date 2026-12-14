@@ -25,8 +25,15 @@ in
     in
     {
       environment = {
-        btrfs.rootSupport = true;
         defaultPersistMountpoint = subvols."/persist".mountpoint;
+      };
+      # disable CoW on system journal
+      systemd.tmpfiles.settings = {
+        "10-var-log-journal" = {
+          "/var/log/journal" = {
+            "h".argument = "C";
+          };
+        };
       };
       fileSystems = {
         ${subvols."/persist".mountpoint}.neededForBoot = true;
