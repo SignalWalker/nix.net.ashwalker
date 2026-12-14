@@ -198,7 +198,7 @@ in
                             "/swap" = {
                               mountpoint = "/.swapvol";
                               swap = {
-                                swapfile.size = if disko.testMode then "64M" else "32G";
+                                swapfile.size = if disko.testMode then "64M" else "8G";
                               };
                             };
                             "/home" = {
