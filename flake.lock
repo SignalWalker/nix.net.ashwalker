@@ -417,11 +417,11 @@
         "tokyonight": "tokyonight"
       },
       "locked": {
-        "lastModified": 1797216037,
-        "narHash": "sha256-9j9cgGv6ACqwh2+hkJbCY6Mz2tj9csZIGOCBJuUjhFQ=",
+        "lastModified": 1797224980,
+        "narHash": "sha256-RItTMU9166lcY97aRmt3wDreX7E+7aQORbzZSstd8v4=",
         "owner": "signalwalker",
         "repo": "nix.home.base",
-        "rev": "a9ff8f10d7febda7edbeabcb27442aa543ce1a07",
+        "rev": "92ff845e20cacf4e17116795c48c175895d0da0e",
         "type": "github"
       },
       "original": {
