@@ -19,5 +19,13 @@ in
         size = "8G";
       };
     };
+    disko.devices.disk.main.content.partitions = {
+      boot = {
+        label = "bios";
+        size = "1M";
+        type = "EF02";
+        priority = 100;
+      };
+    };
   };
 }

@@ -7,6 +7,7 @@
 }:
 {
   imports = (lib.listFilePaths ./hermes) ++ [
+    (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
   ];
   config = {
@@ -17,11 +18,9 @@
       "sd_mod"
       "sr_mod"
     ];
-    boot.initrd.kernelModules = [ ];
-    boot.kernelModules = [ ];
-    boot.extraModulePackages = [ ];
     boot.loader.grub = {
-      device = "nodev"; # ???
+      efiSupport = true;
+      efiInstallAsRemovable = true;
     };
 
     hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
