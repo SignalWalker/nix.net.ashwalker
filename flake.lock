@@ -602,11 +602,11 @@
         "wireguard-networks": "wireguard-networks"
       },
       "locked": {
-        "lastModified": 1797718494,
-        "narHash": "sha256-Un+XY2pBIX7xokUyRJ78UqhMvGqxrHSjGy3Te2IMCDo=",
+        "lastModified": 1797733669,
+        "narHash": "sha256-Ygl2Ku17TzOS2ukS3jRTCd0fAx45CoVXTCFxrveE3IU=",
         "owner": "signalwalker",
         "repo": "nix.sys.base",
-        "rev": "4fdee04f06a59e2c5fd0d81dd55d4c5f4b3b8b67",
+        "rev": "c1092d600b4dac2f41212153cc4e5ef6d7c6b98e",
         "type": "github"
       },
       "original": {
